@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escáner de Códigos - Registro de Compras</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📱 Escáner de Compras</h1>
+            <p>Escanea códigos QR y códigos de barras de tus productos</p>
+        </header>
+
+        <main>
+            <!-- Sección de escaneo -->
+            <section class="scanner-section">
+                <h2>Escanear Código</h2>
+                <div class="scanner-controls">
+                    <button id="startScanBtn" class="btn btn-primary">
+                        <span class="icon">📷</span> Iniciar Escáner
+                    </button>
+                    <button id="stopScanBtn" class="btn btn-secondary" style="display: none;">
+                        <span class="icon">⏹️</span> Detener Escáner
+                    </button>
+                </div>
+                <div id="scanner-container" style="display: none;">
+                    <div id="reader"></div>
+                </div>
+            </section>
+
+            <!-- Formulario de entrada manual -->
+            <section class="manual-entry">
+                <h2>Agregar Producto Manualmente</h2>
+                <form id="productForm">
+                    <div class="form-group">
+                        <label for="productCode">Código:</label>
+                        <input type="text" id="productCode" placeholder="Código escaneado o manual" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productName">Nombre del producto:</label>
+                        <input type="text" id="productName" placeholder="Ej: Leche entera 1L" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productPrice">Precio:</label>
+                        <input type="number" id="productPrice" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productQuantity">Cantidad:</label>
+                        <input type="number" id="productQuantity" value="1" min="1" required>
+                    </div>
+                    <button type="submit" class="btn btn-success">
+                        <span class="icon">➕</span> Agregar Producto
+                    </button>
+                </form>
+            </section>
+
+            <!-- Lista de productos -->
+            <section class="products-list">
+                <div class="list-header">
+                    <h2>Productos Escaneados</h2>
+                    <div class="list-actions">
+                        <button id="clearListBtn" class="btn btn-warning">
+                            <span class="icon">🗑️</span> Limpiar Lista
+                        </button>
+                        <button id="generatePDFBtn" class="btn btn-success">
+                            <span class="icon">📄</span> Generar PDF
+                        </button>
+                    </div>
+                </div>
+                <div id="productsList" class="products-container">
+                    <p class="empty-state">No hay productos escaneados. ¡Comienza a escanear!</p>
+                </div>
+                <div class="total-section" id="totalSection" style="display: none;">
+                    <h3>Total: $<span id="totalAmount">0.00</span></h3>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Aplicación de Escaneo de Compras | Desarrollado con ❤️</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
