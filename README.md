@@ -1,75 +1,128 @@
-# 📱 Escáner de Códigos QR y Barras - Registro de Compras
+# 📄 CV Manager - Sistema de Gestión de Currículums
 
-Una aplicación web moderna y fácil de usar para escanear códigos QR y códigos de barras de productos de supermercados, registrar tus compras y generar reportes en PDF.
+Una aplicación web moderna para crear, gestionar y descargar currículums vitae profesionales con opciones de exportación a PDF y Word en formato color o blanco y negro.
 
 ## 🌟 Características
 
-- **Escaneo de Códigos**: Escanea códigos QR y códigos de barras usando la cámara de tu dispositivo
-- **Entrada Manual**: Agrega productos manualmente si lo prefieres
-- **Lista de Compras**: Visualiza todos tus productos escaneados en una lista organizada
-- **Cálculo Automático**: Calcula automáticamente el total de tu compra
-- **Generación de PDF**: Crea reportes en PDF de tus compras con un solo clic
-- **Almacenamiento Local**: Tus datos se guardan automáticamente en tu navegador
+- **Sistema de Autenticación**: Registro e inicio de sesión seguro (almacenamiento local)
+- **Crear CVs**: Formulario completo para crear currículums profesionales
+- **Múltiples Formatos**: Descarga en PDF o Word
+- **Color/Blanco y Negro**: Elige el estilo que prefieras para cada descarga
+- **Gestión de CVs**: Lista, visualiza y elimina tus currículums guardados
+- **Dashboard**: Panel de control para acceso rápido a todas las funciones
 - **Diseño Responsive**: Funciona perfectamente en móviles, tablets y escritorio
 - **100% Cliente**: No requiere servidor, funciona completamente en tu navegador
+- **Datos Seguros**: Todo se almacena localmente en tu navegador
 
-## 🚀 Uso
+## 🚀 Instalación y Uso
 
-### Opción 1: Usar la aplicación en línea
+### Opción 1: Usar la aplicación en GitHub Pages
 
-Visita la aplicación desplegada en GitHub Pages:
-`https://[tu-usuario].github.io/[nombre-repositorio]/`
+Visita: `https://[tu-usuario].github.io/NEWPROJECT/`
 
 ### Opción 2: Ejecutar localmente
 
-1. Clona este repositorio:
+1. **Clona el repositorio**:
 ```bash
-git clone https://github.com/[tu-usuario]/[nombre-repositorio].git
-cd [nombre-repositorio]
+git clone https://github.com/[tu-usuario]/NEWPROJECT.git
+cd NEWPROJECT
 ```
 
-2. Abre `index.html` en tu navegador web
-   - Puedes hacer doble clic en el archivo
-   - O usar un servidor local como:
-   ```bash
-   python -m http.server 8000
-   # Luego abre http://localhost:8000
-   ```
+2. **Instala las dependencias**:
+```bash
+npm install
+```
+
+3. **Ejecuta en modo desarrollo**:
+```bash
+npm run dev
+```
+
+4. **Construye para producción**:
+```bash
+npm run build
+```
+
+5. **Despliega a GitHub Pages**:
+```bash
+npm run deploy
+```
 
 ## 📖 Cómo usar la aplicación
 
-1. **Escanear un producto**:
-   - Haz clic en "Iniciar Escáner"
-   - Permite el acceso a tu cámara
-   - Enfoca el código QR o código de barras del producto
-   - El código se escaneará automáticamente
+### 1. Registro/Login
+- Crea una cuenta con tu nombre, email y contraseña
+- Inicia sesión con tus credenciales
 
-2. **Agregar información del producto**:
-   - El código escaneado se agregará automáticamente al campo "Código"
-   - Completa el nombre, precio y cantidad del producto
-   - Haz clic en "Agregar Producto"
+### 2. Crear un CV
+- Ve a "Crear Nuevo CV" desde el dashboard
+- Completa el formulario con tu información:
+  - Información personal (nombre, email, teléfono, dirección)
+  - Resumen profesional
+  - Experiencia laboral
+  - Educación
+  - Habilidades
+  - Idiomas
+- Guarda tu CV
 
-3. **Ver tus compras**:
-   - Todos los productos aparecerán en la lista
-   - Podrás ver el total calculado automáticamente
+### 3. Gestionar tus CVs
+- Ve a "Ver Mis CVs" para ver todos tus currículums
+- Descarga en cualquier formato:
+  - **PDF Color**: Diseño profesional con colores
+  - **PDF B/N**: Versión en blanco y negro para impresión económica
+  - **Word Color**: Documento editable con formato color
+  - **Word B/N**: Documento editable en blanco y negro
+- Elimina CVs que ya no necesites
 
-4. **Generar PDF**:
-   - Haz clic en "Generar PDF"
-   - Se descargará un archivo PDF con todos tus productos y el total
-
-5. **Eliminar productos**:
-   - Usa el botón 🗑️ en cada producto para eliminarlo
-   - O usa "Limpiar Lista" para eliminar todos los productos
+### 4. Dashboard
+- Visualiza estadísticas de tus CVs
+- Acceso rápido a crear o ver currículums
 
 ## 🛠️ Tecnologías Utilizadas
 
-- **HTML5**: Estructura de la aplicación
-- **CSS3**: Estilos modernos y responsivos
-- **JavaScript**: Lógica de la aplicación
-- **html5-qrcode**: Librería para escaneo de códigos QR y barras
-- **jsPDF**: Generación de documentos PDF
-- **jsPDF-AutoTable**: Creación de tablas en PDF
-- **LocalStorage API**: Almacenamiento de datos en el navegador
+### Frontend
+- **React 18**: Librería UI moderna
+- **React Router**: Navegación SPA
+- **Vite**: Build tool rápido y moderno
+
+### Generación de Documentos
+- **jsPDF**: Generación de PDFs
+- **docx**: Generación de documentos Word
+- **file-saver**: Descarga de archivos
+
+### Estilos
+- **CSS3**: Estilos modernos con variables CSS
+- **Diseño Responsive**: Mobile-first approach
+
+## 📁 Estructura del Proyecto
+
+```
+NEWPROJECT/
+├── src/
+│   ├── components/
+│   │   ├── Login.jsx          # Componente de inicio de sesión
+│   │   ├── Register.jsx       # Componente de registro
+│   │   ├── Dashboard.jsx      # Panel de control
+│   │   ├── CVForm.jsx         # Formulario para crear CVs
+│   │   └── CVList.jsx         # Lista de CVs guardados
+│   ├── utils/
+│   │   └── documentGenerator.js  # Generación de PDFs y Word
+│   ├── App.jsx                # Componente principal
+│   ├── main.jsx              # Entry point
+│   ├── App.css               # Estilos de la app
+│   └── index.css             # Estilos globales
+├── index.html                # HTML base
+├── vite.config.js           # Configuración de Vite
+└── package.json             # Dependencias y scripts
+```
+
+## 🎨 Características de Diseño
+
+- **Colores Profesionales**: Paleta de colores moderna y profesional
+- **Interfaz Intuitiva**: Navegación fácil y clara
+- **Feedback Visual**: Alertas y estados de carga
+- **Cards Interactivas**: Efectos hover y transiciones suaves
+- **Formularios Optimizados**: Validación y UX mejorada
 
 ## 📱 Compatibilidad
 
@@ -80,47 +133,61 @@ cd [nombre-repositorio]
 - ✅ Opera
 - ✅ Navegadores móviles (Android/iOS)
 
-**Nota**: Para usar el escáner de cámara, necesitarás dar permisos de cámara a la aplicación.
-
-## 🔒 Privacidad
+## 🔒 Privacidad y Seguridad
 
 Esta aplicación:
-- NO envía datos a ningún servidor
-- Almacena todo localmente en tu navegador
-- NO recopila información personal
-- NO requiere registro o inicio de sesión
+- ✅ NO envía datos a ningún servidor
+- ✅ Almacena todo localmente usando localStorage
+- ✅ NO recopila información personal
+- ✅ Contraseñas almacenadas en tu navegador (solo desarrollo, no usar en producción)
+- ✅ Tus datos solo están en tu dispositivo
+
+**Nota de Seguridad**: Esta aplicación usa localStorage para demostración. Para uso en producción, implementa un backend con autenticación segura (JWT, OAuth, etc.).
+
+## 🚀 Despliegue en GitHub Pages
+
+1. Actualiza el campo `base` en `vite.config.js` con el nombre de tu repositorio
+2. Ejecuta:
+```bash
+npm run deploy
+```
+3. Ve a la configuración de tu repositorio en GitHub
+4. En "Pages", selecciona la rama `gh-pages` como fuente
+5. Tu aplicación estará disponible en `https://[tu-usuario].github.io/NEWPROJECT/`
 
 ## 🤝 Contribuir
 
-Las contribuciones son bienvenidas. Por favor:
+Las contribuciones son bienvenidas:
 
 1. Haz fork del proyecto
-2. Crea una rama para tu característica (`git checkout -b feature/AmazingFeature`)
-3. Haz commit de tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Haz push a la rama (`git push origin feature/AmazingFeature`)
+2. Crea una rama (`git checkout -b feature/AmazingFeature`)
+3. Haz commit (`git commit -m 'Add AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
 5. Abre un Pull Request
 
 ## 📝 Licencia
 
 Este proyecto es de código abierto y está disponible bajo la Licencia MIT.
 
+## 🎯 Roadmap
+
+- [ ] Backend con autenticación segura
+- [ ] Base de datos real (MongoDB/PostgreSQL)
+- [ ] Plantillas de CV personalizables
+- [ ] Editor WYSIWYG
+- [ ] Compartir CVs con enlaces
+- [ ] Análisis de keywords para ATS
+- [ ] Importar desde LinkedIn
+- [ ] Modo oscuro
+- [ ] Multi-idioma
+
 ## 👨‍💻 Autor
 
-Desarrollado con ❤️ para facilitar el registro de compras
+Desarrollado con ❤️ para facilitar la creación de currículums profesionales
 
 ## 🐛 Reportar Problemas
 
-Si encuentras algún problema o tienes sugerencias, por favor abre un issue en GitHub.
-
-## 🎯 Roadmap
-
-- [ ] Soporte para múltiples listas de compras
-- [ ] Exportación a Excel
-- [ ] Gráficos de gastos
-- [ ] Categorías de productos
-- [ ] Historial de compras
-- [ ] Comparación de precios
-- [ ] Modo oscuro
+Si encuentras problemas o tienes sugerencias, abre un issue en GitHub.
 
 ---
 
